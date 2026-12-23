@@ -1,7 +1,11 @@
+<img src="docs/banner.svg" alt="Notes. Ask your notes a question and see where the answer came from." width="100%">
+
 # Notes — a small RAG application
 
-A note-taking app whose notes you can search by meaning and ask questions about.
-Answers are generated from your own notes and cite the passages they came from.
+A note-taking app whose notes you can search and ask questions about. Answers are
+generated from your own notes and cite the passages they came from.
+
+![A question about retrieval, with the four matching passages, their scores and the words that matched](docs/screenshot.webp)
 
 The retrieval pipeline is written from scratch rather than pulled from a library,
 so every stage — chunking, weighting, ranking — is visible and inspectable in the
@@ -66,7 +70,7 @@ containing more words.
 plain dot product over shared terms. Results are deduplicated to one chunk per
 note so a single long note can't crowd out everything else.
 
-**Generation** (`server/index.js`). The top passages are numbered and passed to
+**Generation** (`api/_lib/ask.js`). The top passages are numbered and passed to
 Claude with an instruction to cite them inline and to refuse rather than guess
 when the notes don't cover the question. The answer streams back token by token.
 
